@@ -7,6 +7,8 @@ function hienThiTenUser() {
         document.getElementById('navUsername').innerText = "Chưa đăng nhập";
     }
 }
+
+// Tự động chạy hàm trên ngay khi vừa mở trang hoặc F5 trang web
 window.addEventListener('DOMContentLoaded', hienThiTenUser);
 
 // 2. Xử lý khi bấm nút Đăng ký
@@ -18,6 +20,8 @@ document.getElementById('btnRegister').addEventListener('click', () => {
         alert("Vui lòng điền đầy đủ Tên đăng nhập và Mật khẩu để đăng ký!");
         return;
     }
+
+    // Lấy danh sách tài khoản cũ về (nếu có), nếu chưa có thì tạo mảng rỗng []
     let danhSachTaiKhoan = JSON.parse(localStorage.getItem('danhSachTaiKhoan')) || [];
 
     // Kiểm tra xem tên đăng nhập này đã bị trùng chưa
@@ -45,8 +49,10 @@ document.getElementById('btnLogin').addEventListener('click', () => {
         return;
     }
 
+    // Lấy danh sách tài khoản đã đăng ký từ LocalStorage
     let danhSachTaiKhoan = JSON.parse(localStorage.getItem('danhSachTaiKhoan')) || [];
 
+    // Kiểm tra xem có tài khoản nào khớp cả tên và mật khẩu không
     const tkHopLe = danhSachTaiKhoan.find(tk => tk.username === tenNhap && tk.password === matKhauNhap);
 
     if (tkHopLe) {
@@ -58,11 +64,17 @@ document.getElementById('btnLogin').addEventListener('click', () => {
         alert("Sai tên đăng nhập hoặc mật khẩu! Vui lòng kiểm tra lại (hoặc đăng ký nếu chưa có tài khoản).");
     }
 });
+
+// 4. Xử lý khi bấm nút Đăng xuất
 document.getElementById('btnLogout').addEventListener('click', () => {
+    // Xóa trạng thái đăng nhập hiện tại
     localStorage.removeItem('userOnline');
+
+    // Xóa chữ trong các ô nhập liệu
     document.getElementById('username').value = "";
     document.getElementById('password').value = "";
 
+    // Cập nhật lại giao diện thanh điều hướng
     hienThiTenUser();
     alert("Đã đăng xuất tài khoản!");
 });

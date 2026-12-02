@@ -1,3 +1,7 @@
+/* Áp dụng vào các thẻ li hoặc thẻ a trong menu cấp 1 */
+/* ==========================================================================
+   VOGUE DROPDOWN MENU STYLE (ĐÚNG THEO ẢNH MẪU - ĐÃ SỬA THẲNG HÀNG MENU CON)
+   ========================================================================== */
 
 /* Khung bọc ngoài nút MENU */
 .menu-wrapper {
@@ -5,7 +9,7 @@
     display: inline-block;
 }
 
-/* NÚT BẤM MENU CHÍNH */
+/* NÚT BẤM MENU CHÍNH (Chữ trắng/nền đen hoặc ngược lại tùy header) */
 .menu-trigger {
     background: none;
     border: none;
@@ -28,21 +32,22 @@
     right: 0;
     background-color: #ffffff;
     border: 1px solid #dee2e6;
-    min-width: 250px;
+    min-width: 250px; /* Chiều rộng khung menu */
     list-style: none;
     padding: 0;
-    margin: 10px 0 0 0; 
-    display: none; 
+    margin: 10px 0 0 0; /* Khoảng cách hở nhẹ so với thanh header */
+    display: none; /* Ẩn mặc định, sẽ hiển thị khi hover hoặc bấm nút */
     box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
     z-index: 9999;
 }
 
+/* Từng dòng trong Menu */
 .clean-dropdown li {
     width: 100%;
-    position: relative; 
+    position: relative; /* Thêm thuộc tính này làm mốc định vị cho menu con */
 }
 
-/* ĐỊNH DẠNG ĐƯỜNG LINK */
+/* ĐỊNH DẠNG ĐƯỜNG LINK (In hoa, Phông không chân thanh mảnh, Căn trái) */
 .clean-dropdown li a {
     display: flex;
     justify-content: space-between;
@@ -54,19 +59,19 @@
     font-size: 12px;
     font-weight: 500;
     letter-spacing: 1.5px;
-    text-transform: uppercase; 
-    border-bottom: 1px solid #eeeeee; 
+    text-transform: uppercase; /* Ép buộc chữ thành IN HOA */
+    border-bottom: 1px solid #eeeeee; /* Đường vạch kẻ ngang mờ */
     text-align: left;
     transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* HIỆU ỨNG HOVER NỀN ĐEN CHỮ TRẮNG  */
+/* HIỆU ỨNG HOVER NỀN ĐEN CHỮ TRẮNG (Giống dòng RUNWAY trong ảnh) */
 .clean-dropdown li a:hover {
     background-color: #111111 !important;
     color: #ffffff !important;
 }
 
-/* TẠO MŨI TÊN TAM GIÁC NHỎ BÊN PHẢI */
+/* TẠO MŨI TÊN TAM GIÁC NHỎ BÊN PHẢI (Cho các mục cần menu con giống ảnh) */
 .clean-dropdown li:not(:nth-child(1)):not(:nth-child(3)):not(:nth-child(6)):not(.dropdown-divider) a::after {
     content: '▲';
     font-size: 7px;
@@ -86,17 +91,17 @@
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 1.5px;
-    color: #777777; 
-    background-color: #fafafa; 
+    color: #777777; /* Màu xám đặc trưng của nhãn tiêu đề */
+    background-color: #fafafa; /* Nền xám nhạt nhẹ để phân biệt */
     border-bottom: 1px solid #eeeeee;
     text-transform: uppercase;
 }
 
-
+/* SỬA CODE TẠI ĐÂY: Định vị danh sách menu con thẳng hàng ngang mép dưới */
 .clean-dropdown li ul {
     position: absolute;
-    bottom: 0;       
-    right: 100%;     
+    bottom: 0;       /* Giúp menu con cố định mép dưới bằng chằn chặn với mục cha */
+    right: 100%;     /* Đẩy khối menu con bay sang phía bên trái */
     background-color: #ffffff;
     border: 1px solid #dee2e6;
     min-width: 220px;

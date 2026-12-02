@@ -110,7 +110,7 @@
     <!-- THANH CUỘN-->
     <main class="vogue-container">
 
-        <!-- Khối Banner Ngang Phía Trên-->
+        <!-- Khối Banner Ngang Phía Trên (Khối màu đen lớn) -->
         <div class="hero-banner-box">
             <img src="./hình/Kim-Ji-Won-Vogue-1E.jpeg" alt="">
         </div>
@@ -175,7 +175,7 @@
                         <img src="./hình/tapchimuaxuan.jpg" alt="V(BTS)">
                     </div>
                     <span class="cover-season">Spring 2022</span>
-                    <h3 class="cover-name">
+                    <h3 class="cover-name">V (BTS) – Vogue Korea số tháng 10/2022 (Kỷ lục mọi thời đại trên Ktown4u)
                     </h3>
                 </a>
             </article>
@@ -198,13 +198,13 @@
 
         //click vào ô tìm kiếm
         searchInput.addEventListener('focus', () => {
-            searchContainer.style.width = '550px'; // 
-            searchContainer.style.borderColor = '#ffffff'; 
+            searchContainer.style.width = '550px'; // Chiều rộng khi active (bạn tùy chỉnh theo ý muốn)
+            searchContainer.style.borderColor = '#ffffff'; // Đổi viền sang trắng cho nổi bật
         });
 
         //click ra ngoài
         searchInput.addEventListener('blur', () => {
-            searchContainer.style.width = '450px'; 
+            searchContainer.style.width = '450px'; // Trở về chiều rộng ban đầu
             searchContainer.style.borderColor = '#333333';
         });
     </script>
@@ -217,7 +217,7 @@
                 <p class="footer-subtext">Diana Vreeland</p>
             </div>
 
-            <!-- Cột 2: More from Vogue 1 -->
+            <!-- Cột 2: More from Vogue 1 (Chữ không chân) -->
             <div class="footer-column footer-links">
                 <h3>More from Vogue</h3>
                 <ul>
@@ -244,7 +244,7 @@
                 </ul>
             </div>
 
-            <!-- Cột 4: Góc phải -->
+            <!-- Cột 4: Góc phải (Hàng Icon FontAwesome + Chữ mô tả dài bên dưới) -->
             <div class="footer-column footer-right-side">
                 <!-- Hàng icon mạng xã hội dùng thẻ <i> của bạn -->
                 <div class="footer-socials">
@@ -271,6 +271,8 @@
                                 class="social-icon"></a>
                         <a href="#" target="_blank"><img src="./hình/tik-tok.png" alt="Tiktok" class="social-icon"></a>
                     </div>
+
+                    <!-- 🌟 ĐẶT ĐOẠN CODE NÀY VÀO NGAY ĐÂY ĐỂ NÚT CHẠY 🌟 -->
                     <a href="./thanhvien.html" target="_blank" class="footer-team-btn">
                         THÔNG TIN THÀNH VIÊN <span>→</span>
                     </a>
@@ -283,7 +285,8 @@
     <script src="./js/taikhoan.js"></script>
     <script src="js/costume.js"></script>
     <div class="header-bar">
-       
+        <!-- Thẻ <a href="..."> dùng để tạo đường dẫn liên kết -->
+        <!-- Bạn hãy xóa toàn bộ khối cũ trong ảnh đi và dán đoạn này vào thay thế nhé -->
         <div class="header-bar">
             <a href="./thanh-vien.html" target="_blank">INTRODUCE</a>
             <a href="./thanh-vien.html" target="_blank">Giới thiệu</a>

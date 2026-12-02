@@ -49,6 +49,7 @@ if (menuBtn && dropdown) {
         dropdown.classList.remove('show');
     });
 }
+/*phan tieu de cua tap chi tung phan*/
 const articlesData = {
     "autumn-2026": {
         kicker: "FRONT-PAGE CHARACTER • SEPTEMBER ISSUE",

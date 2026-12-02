@@ -19,20 +19,20 @@ header {
     justify-content: space-between;
     align-items: center;
     height: 90px;
-    position: fixed;        
-    top: 0;                
-    left: 0;                
-    width: 100%;            
-    z-index: 9999;         
+    position: fixed;        /* Cố định vị trí so với khung hình trình duyệt */
+    top: 0;                 /* Nằm sát mép trên cùng */
+    left: 0;                /* Nằm sát mép trái */
+    width: 100%;            /* Trải dài hết toàn bộ chiều ngang màn hình */
+    z-index: 9999;          /* Đảm bảo thanh menu luôn nổi lên trên tất cả các hình ảnh và nội dung khác */
 
 }
 /* Tạo khoảng trống bù lại cho chiều cao của thanh header cố định */
 .sub-categories {
-    margin-top: 90px; 
+    margin-top: 90px; /* Bằng đúng chiều cao (height) của thanh header màu đen */
 }
 
 
-/*  VOGUE BÊN TRÁI */
+/* LOGO HCE / VOGUE BÊN TRÁI */
 .logo {
     font-family: 'Times New Roman', Times, serif;
     font-size: 42px;
@@ -44,7 +44,7 @@ header {
     margin-left: 50px;
 }
 
-/* THANH TÌM KIẾM*/
+/* THANH TÌM KIẾM CÓ HIỆU ỨNG CO GIÃN CHUYỂN ĐỘNG */
 .search-container {
     position: absolute;
     left: 50%;
@@ -53,7 +53,7 @@ header {
     display: flex;
     align-items: center;
     width: 600px;
-  
+    /* Chiều rộng mặc định ban đầu */
     background-color: #d8d2d2;
     border: 1px solid #f1efef;
     padding-left: 20px;
@@ -89,31 +89,31 @@ header {
 }
 
 
-/* CỤM CHỨC TK */
+/* CỤM CHỨC NĂNG GÓC BÊN PHẢI */
 .right-section {
     position: relative;
-    z-index: 10; 
+    z-index: 10; /* Lớp hiển thị cao hơn */
     display: flex;
     align-items: center;
-    gap: 15px; 
+    gap: 15px; /* Tạo khoảng cách giữa nút tài khoản và chữ MENU */
 }
 .account-link {
-    font-size: 20px;       
-    color: #ffffff !important; 
-    text-decoration: none; 
-    cursor: pointer;      
+    font-size: 20px;       /* Tăng kích thước icon cho dễ bấm */
+    color: #ffffff !important; /* Đổi icon từ màu tím sang màu trắng giống chữ MENU */
+    text-decoration: none; /* Bỏ gạch chân nếu có */
+    cursor: pointer;      /* Biến con trỏ chuột thành hình bàn tay khi di chuột vào */
     display: inline-block;
 }
 
 /* Đảm bảo ô tìm kiếm không lấn chiếm không gian của cụm bên phải */
 .search-container {
-    max-width: calc(100% - 300px); 
+    max-width: calc(100% - 300px); /* Giới hạn chiều rộng tối đa không cho tràn sang phải */
 }
 .nav-link-item {
     text-decoration: none;
     /* Xóa gạch chân */
     color: inherit;
-   
+    /* Giữ nguyên màu sắc gốc (trắng/đen) của icon */
     display: inline-block;
 }
 
@@ -273,7 +273,7 @@ gap: 7px;
 
 /* BỐ CỤC NỘI DUNG */
 
-/* Khung chứa toàn bộ trang */
+/* Khung chứa toàn bộ trang - Cho phép cuộn  */
 .vogue-container {
     max-width: 1200px;
     margin: 40px auto;
@@ -316,7 +316,7 @@ position: relative;
     display: flex;
     align-items: flex-start;
     gap: 40px;
-
+    /* Khoảng cách giữa khối ảnh vuông và đoạn văn */
     align-items: center;
 }
 
@@ -326,7 +326,7 @@ position: relative;
     height: 480px;
     background-color: #000000;
     flex-shrink: 0;
-    
+    /* Không cho khối vuông bị bóp méo */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -340,7 +340,7 @@ position: relative;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    
+    /* Giúp ảnh tự động vừa vặn và không bị méo tỉ lệ */
 }
 
 /* Đoạn Văn Bản bên phải */
@@ -349,9 +349,10 @@ position: relative;
     font-family: Arial, sans-serif;
     font-size: 15px;
     line-height: 1.7;
-    
+    /* Độ giãn dòng chuẩn*/
     color: #222222;
     text-align: justify;
+    /* Căn đều hai bên */
     margin-bottom: 40px;
 }
 
@@ -367,8 +368,14 @@ position: relative;
 .square-image-box:has(img) .placeholder-text {
     display: none;
 }
+
+/* ==========================================================================
+   /* ==========================================================================
+   6. VOGUE FOOTER CHUẨN (CẬP NHẬT THEO CÁC ICON THẺ I)
+   ========================================================================== */
 .vogue-footer {
     background-color: #000000 !important;
+    /* Thêm !important để ép trình duyệt nhận màu đen */
     color: #ffffff;
     padding: 70px 40px 80px 40px;
     margin-top: 60px;
@@ -389,7 +396,7 @@ position: relative;
     flex: 1;
 }
 
-
+/* --- CỘT 1: LOGO BÊN TRÁI --- */
 .footer-brand {
     display: flex;
     flex-direction: column;
@@ -405,7 +412,7 @@ position: relative;
     line-height: 1;
     margin-bottom: 8px;
     color: #ffffff;
-    justify-content: center;    
+    justify-content: center;    /* Căn giữa dòng chữ trong phạm vi một nửa đó */
     align-items: center;
     gap: 20px;  
     text-decoration: none;
@@ -419,8 +426,9 @@ position: relative;
 flex-direction: column;
     justify-content: center;
     align-items: 30px;
-   
+    /* Đổi từ flex-start sang center để các chữ tự động căn giữa vào nhau */
     text-align: 20px;
+    /* Đảm bảo văn bản được căn đều ở chính giữa */
     etter-spacing: 2px;
 }
 
@@ -432,6 +440,7 @@ flex-direction: column;
     margin-bottom: 25px;
     letter-spacing: 0.5px;
     color: #ffffff;
+    /* Đảm bảo tiêu đề màu trắng */
 }
 
 .footer-links ul {
@@ -448,6 +457,7 @@ flex-direction: column;
     font-size: 15px;
     font-family: Arial, sans-serif;
     color: #ffffff !important;
+    /* Ép buộc các chữ liên kết có màu trắng */
     letter-spacing: 0.5px;
     font-weight: normal;
     text-transform: uppercase;
@@ -739,7 +749,7 @@ flex-direction: column;
     display: flex;
     flex-direction: column;
     align-items: center;
-    flex: 2;
+    flex: 2; /* Tăng không gian giúp Logo đứng cân giữa vùng bên trái rộng rãi */
     text-align: center;
 }
 
@@ -751,7 +761,7 @@ flex-direction: column;
     flex: 1.5;
     display: flex;
     flex-direction: column;
-    align-items: flex-end; 
+    align-items: flex-end; /* Đẩy nội dung khối bên phải sát về mép lề phải */
 }
 /* Định dạng cấu trúc ô liên kết Thông tin thành viên ngắn gọn */
 .footer-team-btn {
@@ -765,8 +775,8 @@ flex-direction: column;
     text-decoration: none;
     letter-spacing: 2px;
     border: 1px solid #ffffff;
-    white-space: nowrap; 
-    width: max-content; 
+    white-space: nowrap; /* Giữ chữ trên một hàng ngang cố định */
+    width: max-content;  /* Khung thu hẹp ngắn ôm khít hàng chữ */
     transition: all 0.3s ease;
 }
 
@@ -789,5 +799,5 @@ flex-direction: column;
 
 .footer-text-desc {
     max-width: 360px;
-    text-align: right; 
+    text-align: right; /* Căn phải nội dung chữ đồng bộ với khối nút */
 }
