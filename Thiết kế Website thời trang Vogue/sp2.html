@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a href="shopping.html" class="back">&larr; Quay lại danh sách</a>
+
+    <div class="box">
+        <img src="./hình/TÚI.webp" alt="DIOR MEDIUM TOUJOURS BAG">
+        <div class="info">
+            <h1>COACH RAYNER CRSSBODY</h1>
+            <p class="desc">Túi Đeo Chéo Nữ Coach Rayner Crossbody Bag 18 With Quilting CEO22 IMPL Màu Nâu Gỗ .</p>
+            <p class="ref">Tham chiếu M22</p>
+            <p class="price">6.880.000₫</p>
+            <div class="spec">
+                <b>KÍCH THƯỚC</b><br>
+                28,5 × 21,5 × 17 cm
+            </div>
+            <button onclick="alert('Đã gửi yêu cầu tìm boutique!')">MUA</button>
+             <div class="quantity-section">
+                <span class="label">SỐ LƯỢNG</span>
+                <div class="quantity-picker">
+                    <button type="button" onclick="changeQty(-1)">−</button>
+                    <input type="number" id="productQty" value="1" min="1" readonly>
+                    <button type="button" onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-primary" onclick="addToCart()">THÊM VÀO GIỎ HÀNG</button>
+                
+                <div class="secondary-actions">
+                    <button class="btn-secondary" onclick="alert('Đã gửi yêu cầu tìm boutique!')">TÌM KIẾM BOUTIQUE</button>
+                    <button class="btn-wishlist" id="wishlistBtn" onclick="toggleWishlist()" title="Lưu sản phẩm">
+                        <span class="heart-icon">♡</span> LƯU SẢN PHẨM
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm tăng giảm số lượng
+        function changeQty(amount) {
+            const qtyInput = document.getElementById('productQty');
+            let currentQty = parseInt(qtyInput.value) || 1;
+            currentQty += amount;
+            if (currentQty < 1) currentQty = 1;
+            qtyInput.value = currentQty;
+        }
+
+        // Hàm xử lý thêm vào giỏ hàng
+        function addToCart() {
+            const qty = document.getElementById('productQty').value;
+            alert(`Đã thêm thành công ${qty} sản phẩm vào giỏ hàng của bạn!`);
+        }
+
+        // Hàm xử lý lưu/hủy lưu sản phẩm
+        function toggleWishlist() {
+            const btn = document.getElementById('wishlistBtn');
+            const icon = btn.querySelector('.heart-icon');
+            
+            if (btn.classList.contains('saved')) {
+                btn.classList.remove('saved');
+                icon.innerText = '♡';
+                alert('Đã xóa sản phẩm khỏi danh sách lưu trữ.');
+            } else {
+                btn.classList.add('saved');
+                icon.innerText = '♥';
+                alert('Đã lưu sản phẩm vào danh sách yêu thích của bạn!');
+            }
+        }
+    </script>
+</body>
+
+</html>

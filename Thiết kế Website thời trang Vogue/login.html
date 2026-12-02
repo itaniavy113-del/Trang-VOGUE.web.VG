@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập / Đăng Ký - HCE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #212529;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+        /* ===== THANH ĐIỀU HƯỚNG (NAVBAR) ===== */
+        .navbar {
+            background-color: #212529;
+            padding: 14px 0;
+            margin-bottom: 48px;
+        }
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .navbar-brand {
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .navbar-text {
+            color: #fff;
+            font-weight: bold;
+        }
+        /* ===== KHUNG FORM ===== */
+        .login-box {
+            max-width: 380px;
+            margin: 0 auto;
+            padding: 24px;
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        }
+        .login-box h5 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            font-size: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+        }
+        /* ===== NÚT BẤM ===== */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .btn {
+            padding: 11px;
+            font-size: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+            border: none;
+        }
+        .btn-primary {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background-color: #0b5ed7;
+        }
+        .btn-success {
+            background-color: #198754;
+            color: #fff;
+        }
+        .btn-success:hover {
+            background-color: #157347;
+        }
+        .btn-outline-danger {
+            background-color: transparent;
+            color: #dc3545;
+            border: 1px solid #dc3545;
+            font-size: 14px;
+            padding: 8px;
+        }
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: #fff;
+        }
+        
+        /* Chữ chuyển đổi chế độ */
+        .toggle-text {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+            color: #666;
+        }
+        .toggle-text span {
+            color: #0d6efd;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">VOGUE / HCE</a>
+            <span id="navUsername" class="navbar-text">Chưa đăng nhập</span>
+        </div>
+    </nav>
+    <div class="container">
+        <div class="login-box">
+            <!-- Phần Tiêu đề thay đổi động -->
+            <h5 id="formTitle">Đăng Nhập</h5>
+            
+            <div class="form-group">
+                <label for="username">Tên đăng nhập</label>
+                <input type="text" id="username" class="form-control" placeholder="Nhập tên của bạn">
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <input type="password" id="password" class="form-control" placeholder="Nhập mật khẩu">
+            </div>
+            
+            <div class="btn-group">
+                <!-- Các nút hành động chính -->
+                <button type="button" id="btnLogin" class="btn btn-primary">Đăng nhập</button>
+                <button type="button" id="btnRegister" class="btn btn-success" style="display: none;">Đăng ký tài khoản mới</button>
+                <button type="button" id="btnLogout" class="btn btn-outline-danger">Đăng xuất</button>
+            </div>
+
+            <!-- Khối dòng chữ chuyển đổi qua lại giữa Đăng nhập / Đăng ký -->
+            <p class="toggle-text" id="togglePrompt">
+                Chưa có tài khoản? <span onclick="switchMode('register')">Đăng ký ngay</span>
+            </p>
+        </div>
+    </div>
+</body>
+<script>
+    // Trạng thái hiện tại của form: 'login' hoặc 'register'
+    let currentMode = 'login';
+
+    // 1. Hàm hiển thị tên lên thanh công cụ khi có user đang đăng nhập
+    function hienThiTenUser() {
+        const userOnline = localStorage.getItem('userOnline');
+        if (userOnline) {
+            document.getElementById('navUsername').innerText = "Xin chào, " + userOnline;
+            document.getElementById('btnLogout').style.display = "block";
+        } else {
+            document.getElementById('navUsername').innerText = "Chưa đăng nhập";
+            document.getElementById('btnLogout').style.display = "none";
+        }
+    }
+
+    // Hàm chuyển đổi giao diện động giữa Đăng Nhập và Đăng Ký
+    function switchMode(mode) {
+        currentMode = mode;
+        const formTitle = document.getElementById('formTitle');
+        const btnLogin = document.getElementById('btnLogin');
+        const btnRegister = document.getElementById('btnRegister');
+        const togglePrompt = document.getElementById('togglePrompt');
+
+        if (mode === 'register') {
+            formTitle.innerText = "Đăng Ký Tài Khoản";
+            btnLogin.style.display = "none";
+            btnRegister.style.display = "block";
+            togglePrompt.innerHTML = 'Đã có tài khoản? <span onclick="switchMode(\'login\')">Đăng nhập tại đây</span>';
+        } else {
+            formTitle.innerText = "Đăng Nhập";
+            btnLogin.style.display = "block";
+            btnRegister.style.display = "none";
+            togglePrompt.innerHTML = 'Chưa có tài khoản? <span onclick="switchMode(\'register\')">Đăng ký ngay</span>';
+        }
+    }
+
+    // Tự động chạy hàm ngay khi vừa mở hoặc F5 trang web
+    window.addEventListener('DOMContentLoaded', () => {
+        hienThiTenUser();
+        switchMode('login'); // Mặc định hiển thị form đăng nhập trước
+    });
+
+    // 2. Xử lý khi bấm nút Đăng ký
+    document.getElementById('btnRegister').addEventListener('click', () => {
+        const tenNhap = document.getElementById('username').value.trim();
+        const matKhauNhap = document.getElementById('password').value.trim();
+
+        if (tenNhap === "" || matKhauNhap === "") {
+            alert("Vui lòng điền đầy đủ Tên đăng nhập và Mật khẩu để đăng ký!");
+            return;
+        }
+
+        let danhSachTaiKhoan = JSON.parse(localStorage.getItem('danhSachTaiKhoan')) || [];
+        const taiKhoanTonTai = danhSachTaiKhoan.find(tk => tk.username === tenNhap);
+        if (taiKhoanTonTai) {
+            alert("Tên đăng nhập này đã tồn tại! Vui lòng chọn tên khác.");
+            return;
+        }
+
+        danhSachTaiKhoan.push({
+            username: tenNhap,
+            password: matKhauNhap
+        });
+
+        localStorage.setItem('danhSachTaiKhoan', JSON.stringify(danhSachTaiKhoan));
+        alert("Đăng ký tài khoản thành công! Hệ thống sẽ chuyển bạn về trang đăng nhập.");
+        
+        // Đăng ký xong tự động xóa dữ liệu vừa nhập và chuyển về form Đăng nhập
+        document.getElementById('username').value = "";
+        document.getElementById('password').value = "";
+        switchMode('login');
+    });
+
+    // 3. Xử lý khi bấm nút Đăng nhập
+    document.getElementById('btnLogin').addEventListener('click', () => {
+        const tenNhap = document.getElementById('username').value.trim();
+        const matKhauNhap = document.getElementById('password').value.trim();
+
+        if (tenNhap === "" || matKhauNhap === "") {
+            alert("Vui lòng nhập đầy đủ thông tin!");
+            return;
+        }
+
+        let danhSachTaiKhoan = JSON.parse(localStorage.getItem('danhSachTaiKhoan')) || [];
+        const tkHopLe = danhSachTaiKhoan.find(tk => tk.username === tenNhap && tk.password === matKhauNhap);
+
+        if (tkHopLe) {
+            localStorage.setItem('userOnline', tenNhap);
+            hienThiTenUser();
+            alert("Đăng nhập thành công!");
+            window.location.href = "index.html"; // Chuyển về trang chủ sau khi đăng nhập thành công
+        } else {
+            alert("Sai tên đăng nhập hoặc mật khẩu! Vui lòng kiểm tra lại (hoặc đăng ký nếu chưa có tài khoản).");
+        }
+    });
+
+    // 4. Xử lý khi bấm nút Đăng xuất
+    document.getElementById('btnLogout').addEventListener('click', () => {
+        localStorage.removeItem('userOnline');
+        document.getElementById('username').value = "";
+        document.getElementById('password').value = "";
+        hienThiTenUser();
+        alert("Đã đăng xuất tài khoản!");
+    });
+</script>
+</html>

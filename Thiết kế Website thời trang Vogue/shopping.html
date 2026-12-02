@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="top-bar"></div>
+    <nav class="nav">
+        <a href="index.html">FASHION</a>
+        <a href="#">BEAUTY</a>
+        <a href="#" class="active" onclick="showList(); return false;">SHOPPING</a>
+        <a href="#">NEWS</a>
+    </nav>
+
+    <div class="brand" onclick="showList()">VOGUE</div>
+    <div class="sub-bar">
+        <span>BỘ LỌC</span>
+        <span>TUYỂN CHỌN TỐI GIẢN</span>
+        <span>4 SẢN PHẨM</span>
+    </div>
+
+    <!-- Màn hình 1: Lưới 2x2 (có sẵn 4 thẻ) -->
+    <main class="grid-2x2" id="listView">
+        <a href="sp1.html" class="card" style="text-decoration: none; color: inherit;">
+            <div class="img-box"><img id="thumb0" src="./hình/tuitapchi1.jpg" alt="Sản phẩm 1"></div>
+            <h3>BALENCIAGA LE CITY BAG MEDIUM</h3>
+            <p>Túi xách da cừu non Arena nhăn tự nhiên với quai bện thủ công và chi tiết đinh tán đặc trưng.</p>
+            <div class="price">64.180.000₫</div>
+            <span class="detail-link">Xem chi tiết &rsaquo;</span>
+        </a>
+        <a href="sp2.html" class="card" style="text-decoration: none; color: inherit;">
+            <div class="img-box"><img id="thumb1" src="./hình/TÚI.webp" alt="Sản phẩm 2"></div>
+            <h3>COACH RAYNER CRSSBODY</h3>
+            <p>Túi Đeo Chéo Nữ Coach Rayner Crossbody Bag 18 With Quilting CEO22 IMPL Màu Nâu Gỗ .</p>
+            <div class="price">6.880.000₫</div>
+            <span class="detail-link">Xem chi tiết &rsaquo;</span>
+        </a>
+
+        <a href="sp3.html" class="card" style="text-decoration: none; color: inherit;">
+            <div class="img-box"><img id="thumb2" src="./hình/4d287ee7-4719-49cc-8f4d-49346d853c55.jpg"
+                    alt="Sản phẩm 3"></div>
+            <h3>LEATHER RACER BLOUSON JACKET</h3>
+            <p>Áo khoác da bê cổ trụ tối giản với gấu bo dập nhăn và khóa kéo kim loại bạc sắc nét.</p>
+            <div class="price">125.000.000₫</div>
+            <span class="detail-link">Xem chi tiết &rsaquo;</span>
+        </a>
+        <a href="sp4.html" class="card" style="text-decoration: none; color: inherit;">
+            <div class="img-box"><img id="thumb3" src="./hình/e10859e1-9428-403b-9081-d3c27576b23f.jpg"
+                    alt="Sản phẩm 4"></div>
+            <h3>OFF-SHOULDER SILK BUBBLE DRESS</h3>
+            <p>Đầm ngắn trễ vai phom bồng kiến trúc chế tác từ lụa Taffeta sắc trắng ngà tinh khôi.</p>
+            <div class="price">98.000.000₫</div>
+            <span class="detail-link">Xem chi tiết &rsaquo;</span>
+        </a>
+    </main>
+
+    <!-- Màn hình 2: Chi tiết sản phẩm (PDP) -->
+    <section class="pdp" id="pdpView">
+        <button class="back-btn" onclick="showList()">&larr; Quay lại danh sách</button>
+        <div class="pdp-box">
+            <div class="pdp-img"><img id="pdpImg" src="" alt="Ảnh chi tiết sản phẩm"></div>
+            <div>
+                <h1 class="pdp-title" id="pdpTitle"></h1>
+                <p class="pdp-desc" id="pdpDesc"></p>
+                <div class="pdp-price" id="pdpPrice"></div>
+                <div class="pdp-meta" id="pdpMeta"></div>
+                <button class="btn-outline" onclick="alert('Đã ghi nhận yêu cầu tìm boutique!')">TÌM KIẾM
+                    BOUTIQUE</button>
+                <p class="pdp-note">*Giá bán lẻ tham khảo.</p>
+            </div>
+        </div>
+    </section>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

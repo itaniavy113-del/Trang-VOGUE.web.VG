@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="gallery-header">
+        <a href="costume-jungkook.html?id=winter-2026" class="back-article-link">← QUAY LẠI BÀI VIẾT</a>
+        <a href="index.html" class="gallery-logo">VOGUE</a>
+        <span class="gallery-tag">EDITORIAL</span>
+    </header>
+
+    <main class="gallery-container">
+        <h1 class="gallery-main-title">Editorial Gallery</h1>
+        <p class="gallery-subtitle">MAGAZINE SPREAD • TRẢI NGHIỆM ĐỌC TẠP CHÍ</p>
+        <h2 class="gallery-issue-title">Inside The Issue</h2>
+
+        <!-- Nhét thẳng từng thẻ <img> vào đây theo từng cặp (2 ảnh = 1 trang đôi) -->
+        <div class="magazine-spread" id="magazineSpread">
+            <!-- Cặp 1 -->
+            <div class="spread-page"><img src="./hình/style_6b0536b31824f-600x750.webp" alt="Trang 1"></div>
+            <div class="spread-page"><img src="./hình/style_6b05367145a80-600x750.webp" alt="Trang 2"></div>
+
+            <!-- Cặp 2 -->
+            <div class="spread-page"><img src="./hình/style_6b053d8bca6b9-600x750.webp" alt="Trang 3"></div>
+            <div class="spread-page"><img src="./hình/style_6b053ef1edb35-600x750.webp" alt="Trang 4"></div>
+
+            <!-- Cặp 3 -->
+            <div class="spread-page"><img src="./hình/style_6b05456dde03f-600x750.webp" alt="Trang 5"></div>
+            <div class="spread-page"><img src="./hình/style_6b0542a769e10-600x750.webp" alt="Trang 6"></div>
+        </div>
+
+        <div class="spread-controls">
+            <button class="nav-page-btn" id="prevBtn">← TRANG TRƯỚC</button>
+            <span class="page-indicator" id="pageIndicator">Trang 1 / 3</span>
+            <button class="nav-page-btn" id="nextBtn">TRANG SAU →</button>
+        </div>
+    </main>
+    <script src="./js/app.js"></script>
+</body>
+
+</html>

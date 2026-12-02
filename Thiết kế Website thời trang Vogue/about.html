@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vogue Presentation</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* ĐỔI FONT CHỮ: Đã đổi sang font không chân (sans-serif) cho toàn trang */
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #555555;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* THANH TIÊU ĐỀ: Ghim cố định ở trên cùng khi cuộn trang */
+        .header-bar {
+            background-color: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            /* Khoảng cách ngắn lại */
+            font-size: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: sticky;
+            /* Giữ nguyên vị trí khi cuộn */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .content-area {
+            padding: 0;
+        }
+
+        /* Ảnh trước lịch sử: Rộng ngang bằng với trang */
+        .full-width-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* VÙNG CHỮ: Khoảng cách padding đã được thu ngắn lại */
+        .text-section {
+            padding: 25px 40px;
+            color: #000000;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .title-history {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .paragraph {
+            text-align: justify;
+            margin-bottom: 16px;
+            /* Khoảng cách giữa các đoạn ngắn lại */
+        }
+
+        /* Ảnh sau chữ: Rộng bằng với dòng chữ */
+        .content-width-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-top: 15px;
+        }
+
+        /* TẠO THANH NGANG NGẮN PHÍA TRÊN */
+        .top-line {
+            width: 450px;
+            /* Độ dài ngắn của thanh ngang (bằng một nửa chiều rộng) */
+            max-width: 80%;
+            /* Đảm bảo không bị tràn trên màn hình điện thoại */
+            height: 1px;
+            /* Độ dày 1px */
+            background-color: #000000;
+            /* Màu đen */
+            margin: 30px auto 10px auto;
+            /* Cách trên 30px, cách dưới 10px, auto để căn giữa */
+        }
+
+        /* KHU VỰC CHIA HAI CỘT */
+        .two-columns {
+            display: flex;
+            padding: 20px 40px 30px 40px;
+            gap: 30px;
+            position: relative;
+        }
+
+        .column {
+            flex: 1;
+            text-align: center;
+            padding: 15;
+        }
+
+        /* Thanh kẻ dọc ở giữa */
+        .divider {
+            width: 1px;
+            background-color: #000000;
+            align-self: stretch;
+        }
+
+        .title-sub {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 40px;
+            /* Tăng số này lên (ví dụ 35px hoặc 40px) để đoạn văn xít xuống dưới */
+        }
+
+        .paragraph-sub {
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 14px;
+            margin: 15px;
+
+        }
+
+        .paragraph-sub:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Tiêu đề trên cùng -->
+        <div class="header-bar">
+            INTRODUCE
+        </div>
+
+        <div class="content-area">
+            <!-- Ảnh thứ nhất: Rộng ngang bằng trang (Thay link ảnh tại src) -->
+            <img class="full-width-image" src="hình/images.jpg" alt="Vogue Banner">
+
+            <!-- Khu vực nội dunga chữ và ảnh dưới -->
+            <div class="text-section">
+                <div class="title-history">Vogue : History</div>
+
+                <p class="paragraph">
+                   Kể từ khi ấn bản đầu tiên của Vogue ra mắt vào năm 1892—với trang bìa là hình minh họa của A. B. Wenzell vẽ một quý tộc giấu tên đầy rạng rỡ—tạp chí này đã khẳng định vị thế là cơ quan ngôn luận hàng đầu thế giới về thời trang. Qua nhiều năm, Vogue không ngừng phát triển để thích nghi với thời đại, mở rộng phạm vi sang các lĩnh vực văn hóa, giải trí, làm đẹp, chính trị và nghệ thuật, đồng thời vẫn luôn cam kết thúc đẩy những hình ảnh mang tính đột phá, chất lượng báo chí xuất sắc và không ngừng tìm kiếm những tài năng mới.
+                </p>
+
+                <!-- Ảnh thứ hai: Rộng ngang bằng dòng chữ (Thay link ảnh tại src) -->
+                <img class="content-width-image" src="hình/images (1).jpg" alt="Vogue Editorial">
+            </div>
+            <div class="text-section">
+                <div class="history"></div>
+
+                <p class="paragraph">
+                   
+                </p>
+            </div>
+            <div class="top-line"></div>
+
+            <!-- Khu vực nội dung chia làm 2 cột -->
+            <div class="two-columns">
+
+                <!-- CỘT BÊN TRÁI -->
+                <div class="column">
+                    <div class="title-sub">
+                        Vogue Shopping:<br>
+                        How We Select & Test Products
+                    </div>
+
+                    <p class="paragraph-sub">
+                        Kể từ số đầu tiên ra mắt vào năm 1892, Vogue luôn nhìn nhận thế giới rộng lớn thông qua lăng kính thời trang — một góc nhìn bao hàm cả các lĩnh vực làm đẹp, phong cách sống, văn hóa và du lịch. Các tuyển tập mua sắm do chúng tôi chọn lọc cũng tuân theo tinh thần đó.
+                    </p>
+
+                    <p class="paragraph-sub">
+                       Chúng tôi hy vọng bạn tìm đến Vogue Shopping để khơi nguồn cảm hứng, nhưng rồi sẽ gắn bó nhờ những lựa chọn được tuyển chọn kỹ lưỡng mà bạn khó có thể tìm thấy ở bất kỳ nơi nào khác. Ai cũng có thể đưa ra lời khuyên về những món đồ bạn nên mua, nhưng mục tiêu của chúng tôi rất đơn giản: giúp bạn mua sắm như một biên tập viên của Vogue, với sự tự tin tuyệt đối.
+Chúng tôi mang đến chuyên môn sâu rộng cùng góc nhìn tinh tế trong mọi nội dung, cân nhắc kỹ lưỡng từ phong cách cá nhân, tông da, kết cấu tóc, vóc dáng, lối sống cho đến mức giá. Tóm lại: Chúng tôi sẽ không bao giờ giới thiệu bất cứ thứ gì mà chính bản thân chúng tôi không yêu thích đến mức muốn sở hữu và sưu tầm cho riêng mình. Hãy khám phá quy trình thử nghiệm sản phẩm thực tế và minh bạch của chúng tôi tại đây.
+                    </p>
+                </div>
+
+                <!-- ĐƯỜNG KẺ DỌC Ở GIỮA -->
+                <div class="divider"></div>
+
+                <!-- CỘT BÊN PHẢI -->
+                <div class="column">
+                    <div class="title-sub">
+                        How to Access Vogue
+                    </div>
+
+                    <p class="paragraph-sub">
+                        Bạn có thể trải nghiệm Vogue theo nhiều cách khác nhau: thông qua ứng dụng chuyên biệt của chúng tôi, trên trang web Vogue.com, qua ấn phẩm tạp chí in, bằng cách lắng nghe các chương trình podcast, đọc bản tin (newsletter), xem video, tham gia các sự kiện trực tiếp hoặc theo dõi các kênh mạng xã hội của chúng tôi. Người đăng ký Vogue có thể chọn gói kỹ thuật số hoặc gói kết hợp cả ấn phẩm in và kỹ thuật số; cả hai lựa chọn này đều mang đến quyền truy cập không giới hạn vào Vogue.com, bao gồm cả chuyên mục Vogue Runway. Để tiếp cận nội dung chuyên sâu hơn nữa, độc giả cũng có thể tham gia Vogue Business.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

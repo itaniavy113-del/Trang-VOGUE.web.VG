@@ -1,0 +1,793 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Arial, sans-serif;
+}
+
+/* THANH TOP BAR MÀU ĐEN CHÍNH */
+header {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+    position: fixed;        
+    top: 0;                
+    left: 0;                
+    width: 100%;            
+    z-index: 9999;         
+
+}
+/* Tạo khoảng trống bù lại cho chiều cao của thanh header cố định */
+.sub-categories {
+    margin-top: 90px; 
+}
+
+
+/*  VOGUE BÊN TRÁI */
+.logo {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 42px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    text-decoration: none;
+    color: #ffffff;
+    line-height: 1;
+    margin-left: 50px;
+}
+
+/* THANH TÌM KIẾM*/
+.search-container {
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    width: 600px;
+  
+    background-color: #d8d2d2;
+    border: 1px solid #f1efef;
+    padding-left: 20px;
+    border-radius: 5px;
+    transition: all 2 ease;
+    /* Hiệu ứng co giãn mượt mà khi click */
+}
+
+.search-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 1px;
+    padding-left: 8px;
+}
+
+.search-input::placeholder {
+    color: #888888 !important;
+    opacity: 1;
+}
+
+.search-icon-text {
+    color: #ffffff;
+    font-size: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+
+/* CỤM CHỨC TK */
+.right-section {
+    position: relative;
+    z-index: 10; 
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+}
+.account-link {
+    font-size: 20px;       
+    color: #ffffff !important; 
+    text-decoration: none; 
+    cursor: pointer;      
+    display: inline-block;
+}
+
+/* Đảm bảo ô tìm kiếm không lấn chiếm không gian của cụm bên phải */
+.search-container {
+    max-width: calc(100% - 300px); 
+}
+.nav-link-item {
+    text-decoration: none;
+    /* Xóa gạch chân */
+    color: inherit;
+   
+    display: inline-block;
+}
+
+.menu-wrapper {
+    position: relative;
+    padding: 10px 0;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: #ffffff;
+}
+
+/* Biểu tượng 3 gạch ngang */
+.burger-icon {
+    display: flex;
+    flex-direction: column;
+gap: 7px;
+    width: 26px;
+}
+
+.burger-icon span {
+    display: block;
+    height: 1.5px;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+/* ================= KHO MENU THẢ XUỐNG MÀU TRẮNG ================= */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    min-width: 240px;
+    list-style: none;
+    display: none;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.08);
+    z-index: 200;
+}
+
+.dropdown-menu li {
+    position: relative;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 14px 20px;
+    color: #000000;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.15s ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:active {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.submenu {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    min-width: 220px;
+    list-style: none;
+    display: none;
+    box-shadow: -4px 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+.submenu a {
+    padding: 12px 18px;
+    font-size: 11px;
+    color: #333333;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.submenu a:hover,
+.submenu a:active {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+.menu-wrapper:hover .dropdown-menu {
+    display: block;
+}
+
+.has-submenu:hover .submenu {
+    display: block;
+}
+
+.has-submenu>a::after {
+    content: ' ◄';
+    font-size: 9px;
+    float: right;
+    transition: color 0.15s ease;
+}
+
+.has-submenu:hover>a::after {
+    color: #ffffff;
+}
+
+/* THANH DANH MỤC PHỤ MÀU TRẮNG PHÍA DƯỚI */
+.sub-categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    padding: 24px 10px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.sub-categories a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 12px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 4px;
+}
+
+.sub-categories a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1.5px;
+    background-color: #000000;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.sub-categories a:hover {
+    color: #000000;
+}
+
+.sub-categories a:hover::after {
+    width: 100%;
+}
+
+/* BỐ CỤC NỘI DUNG */
+
+/* Khung chứa toàn bộ trang */
+.vogue-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* Khối Banner Ngang lớn phía trên */
+.hero-banner-box {
+    width: 100%;
+    height: 300px;
+    /* Chiều cao khối đen */
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+position: relative;
+    overflow: hidden;
+}
+
+/* Câu Trích Dẫn*/
+.vogue-quote {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 20px;
+    font-style: italic;
+    text-align: center;
+    color: #111111;
+    margin: 10px 0;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 70px;
+    /* Đã tăng lên 70px để tạo khoảng cách với khối dưới */
+    margin-top: -25px;
+}
+
+/* Cụm chia đôi bố cục dưới (Ảnh Trái - Chữ Phải) */
+.vogue-content-split {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+
+    align-items: center;
+}
+
+/* Khối Ảnh Vuông bên trái */
+.square-image-box {
+    width: 480px;
+    height: 480px;
+    background-color: #000000;
+    flex-shrink: 0;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Định dạng hình ảnh  */
+.hero-banner-box img,
+.square-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    
+}
+
+/* Đoạn Văn Bản bên phải */
+.vogue-text-box {
+    flex-grow: 1;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    
+    color: #222222;
+    text-align: justify;
+    margin-bottom: 40px;
+}
+
+/* Chữ gợi ý tạm thời bên trong khối đen*/
+.placeholder-text {
+    color: #555555;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.hero-banner-box:has(img) .placeholder-text,
+.square-image-box:has(img) .placeholder-text {
+    display: none;
+}
+.vogue-footer {
+    background-color: #000000 !important;
+    color: #ffffff;
+    padding: 70px 40px 80px 40px;
+    margin-top: 60px;
+    display: block;
+    /* Đảm bảo khối luôn hiển thị */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: 40px;
+}
+
+.footer-column {
+    flex: 1;
+}
+
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.footer-logo {
+    font-size: 60px;
+    font-weight: 350;
+    letter-spacing: 3px;
+    font-family: "Didot", "Bodoni MT", serif;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: #ffffff;
+    justify-content: center;    
+    align-items: center;
+    gap: 20px;  
+    text-decoration: none;
+    line-height: 1;
+    margin-left: 30px;
+}
+
+
+.footer-subtext {
+    display: flex;
+flex-direction: column;
+    justify-content: center;
+    align-items: 30px;
+   
+    text-align: 20px;
+    etter-spacing: 2px;
+}
+
+/* --- CỘT 2 & 3: DANH SÁCH LIÊN KẾT --- */
+.footer-column h3 {
+    font-size: 16px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 15px;
+}
+
+.footer-links ul li a {
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    color: #ffffff !important;
+    letter-spacing: 0.5px;
+    font-weight: normal;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+}
+
+.footer-links ul li a:hover {
+    color: #888888 !important;
+}
+
+/* --- CỘT 4: GÓC PHẢI --- */
+.footer-right-side {
+    flex: 1.6;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    gap: 25px;
+}
+
+/* Hàng chứa icon mạng xã hội */
+.footer-socials {
+    display: flex;
+    gap: 30px;
+    padding-bottom: 2px;
+}
+
+.footer-socials a {
+    color: #ffffff !important;
+    font-size: 20px;
+    transition: color 0.2s ease;
+    display: inline-block;
+    line-height: 1;
+}
+
+.footer-socials a:hover {
+    color: #888888 !important;
+}
+
+/* Chữ mô tả dài */
+.footer-text-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+    text-align: left;
+    max-width: 360px;
+}
+
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 40px;
+    }
+
+    .footer-brand,
+    .footer-right-side {
+        align-items: flex-start;
+    }
+}
+/*phan trang front*/
+.vogue-clean-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.sub-btn {
+    background-color: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 8px 14px;
+    transition: opacity 0.2s;
+}
+
+.sub-btn:hover {
+    opacity: 0.8;
+}
+
+.vogue-main-logo {
+    font-family: "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: bold;
+    letter-spacing: 10px;
+    color: #111111;
+    text-decoration: none;
+    line-height: 1;
+    left: -25;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #111111;
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-trigger {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    color: #111111;
+}
+
+/* MENU XỔ XUỐNG (MẶC ĐỊNH ẨN) */
+.clean-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 240px;
+    background-color: #ffffff;
+    border: 1px solid #111111;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.clean-dropdown.show {
+    display: block;
+}
+
+.clean-dropdown li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #111111;
+    font-size: 13px;
+}
+
+.clean-dropdown li a:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-divider {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #888888;
+    padding: 12px 20px 6px;
+    border-top: 1px solid #eeeeee;
+    margin-top: 6px;
+}
+
+/* 2. KHUNG TRƯNG BÀY BÌA TẠP CHÍ */
+.magazine-gallery {
+    width: 85%;
+    margin: 60px auto 100px;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 30px;
+}
+
+.gallery-subtitle {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: #777777;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.gallery-title {
+    font-family: "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+}
+
+.gallery-desc {
+    font-size: 14px;
+    color: #555555;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* LƯỚI 4 CỘT BÌA TẠP CHÍ */
+.cover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.cover-item {
+    cursor: pointer;
+}
+
+.cover-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #f5f5f5;
+    border: 1px solid #eeeeee;
+}
+
+/* CHỮ VOGUE TỰ ĐỘNG ĐÈ TRÊN ĐẦU ẢNH */
+.vogue-masthead {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #ffffff;
+    z-index: 2;
+    pointer-events: none;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.cover-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.cover-item:hover .cover-img-box img {
+    transform: scale(1.04);
+}
+
+.cover-season {
+    display: block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #777777;
+}
+
+.cover-name {
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: normal;
+    margin: 6px 0 0;
+    line-height: 1.3;
+    color: #111111;
+}
+
+/* 3. FOOTER TỐI GIẢN 1 DÒNG */
+.minimal-footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid #e5e5e5;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #777777;
+    margin-top: 80px;
+}
+.footer-column:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 2;
+    text-align: center;
+}
+
+.footer-column {
+    flex: 1;
+}
+
+.footer-right-side {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+}
+/* Định dạng cấu trúc ô liên kết Thông tin thành viên ngắn gọn */
+.footer-team-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 2px;
+    border: 1px solid #ffffff;
+    white-space: nowrap; 
+    width: max-content; 
+    transition: all 0.3s ease;
+}
+
+.footer-team-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+/* Định dạng hàng ảnh mxh */
+.footer-socials {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.footer-socials .social-icon {
+    width: 28px !important;
+    height: 28px !important;
+    object-fit: contain;
+}
+
+.footer-text-desc {
+    max-width: 360px;
+    text-align: right; 
+}

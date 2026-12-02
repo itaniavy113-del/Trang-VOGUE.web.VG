@@ -1,0 +1,1579 @@
+
+/* Khung bọc ngoài nút MENU */
+.menu-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* NÚT BẤM MENU CHÍNH */
+.menu-trigger {
+    background: none;
+    border: none;
+    color: inherit;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+/* KHUNG DANH SÁCH MENU XỔ XUỐNG (Nền trắng, viền mảnh, đổ bóng nhẹ) */
+.clean-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    min-width: 250px;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0 0; 
+    display: none; 
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+    z-index: 9999;
+}
+
+.clean-dropdown li {
+    width: 100%;
+    position: relative; 
+}
+
+/* ĐỊNH DẠNG ĐƯỜNG LINK */
+.clean-dropdown li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    color: #111111;
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase; 
+    border-bottom: 1px solid #eeeeee; 
+    text-align: left;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* HIỆU ỨNG HOVER NỀN ĐEN CHỮ TRẮNG  */
+.clean-dropdown li a:hover {
+    background-color: #111111 !important;
+    color: #ffffff !important;
+}
+
+/* TẠO MŨI TÊN TAM GIÁC NHỎ BÊN PHẢI */
+.clean-dropdown li:not(:nth-child(1)):not(:nth-child(3)):not(:nth-child(6)):not(.dropdown-divider) a::after {
+    content: '▲';
+    font-size: 7px;
+    transform: rotate(90deg); /* Xoay ngang mũi tên */
+    color: #111111;
+}
+
+/* Đổi màu mũi tên thành trắng khi hover */
+.clean-dropdown li a:hover::after {
+    color: #ffffff;
+}
+
+/* DÒNG TIÊU ĐỀ PHÂN CHIA (COVER OF A MAGAZINE) */
+.clean-dropdown .dropdown-divider {
+    padding: 14px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #777777; 
+    background-color: #fafafa; 
+    border-bottom: 1px solid #eeeeee;
+    text-transform: uppercase;
+}
+
+
+.clean-dropdown li ul {
+    position: absolute;
+    bottom: 0;       
+    right: 100%;     
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    min-width: 220px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;   /* Mặc định ẩn đi */
+    box-shadow: -4px 4px 15px rgba(0, 0, 0, 0.08);
+    z-index: 10000;
+}
+
+/* Hiển thị menu con khi rê chuột vào mục cha */
+.clean-dropdown li:hover > ul {
+    display: block;
+}
+
+/* KÍCH HOẠT HIỆU ỨNG HOVER ĐỂ HIỂN THỊ MENU CHÍNH */
+.menu-wrapper:hover .clean-dropdown {
+    display: block;
+}
+
+
+
+/* phan thu cua bo suu tam 2026 */
+.best-dressed {
+    width: 85%;
+    margin: 70px auto;
+}
+
+.section-heading {
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.slider-controls {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.slider-controls button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #111;
+    background: white;
+    font-size: 25px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.slider-controls button:hover:not(:disabled) {
+    background: #111;
+    color: white;
+}
+
+.slider-controls button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+#bd-page-number {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.slider-window {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider-track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.45s ease;
+}
+
+.slider-page {
+    flex: 0 0 100%;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.story-card img {
+    display: block;
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+}
+
+.category {
+    display: block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    color: #777;
+}
+
+.story-card h3 {
+    font-family: "Times New Roman", serif;
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: normal;
+    margin: 9px 0;
+}
+
+.author {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #777;
+}
+
+@media (max-width: 650px) {
+    .best-dressed {
+        width: 90%;
+    }
+
+    .section-heading {
+        font-size: 25px;
+    }
+
+    .slider-page {
+        gap: 13px;
+    }
+
+    .story-card img {
+        height: 190px;
+    }
+
+    .story-card h3 {
+        font-size: 16px;
+    }
+}
+
+/*phan mua xuan*/
+.spring-trends {
+    width: 90%;
+    margin: 50px auto;
+}
+
+.spring-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.spring-title h1 {
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: normal;
+    max-width: 750px;
+    margin: 0 auto 15px;
+    line-height: 1.3;
+}
+
+.spring-author {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.spring-date {
+    font-size: 11px;
+    color: #777;
+}
+
+.spring-gallery {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.spring-gallery img {
+    width: 100%;
+    height: 960px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 968px) {
+    .spring-title h1 {
+        font-size: 23px;
+    }
+
+    .spring-gallery img {
+        height: 250px;
+    }
+}
+
+/*CHU MAU XUAN*/
+.spring-description {
+
+    width: 70%;
+
+    margin: 60px auto;
+
+    text-align: center;
+
+}
+
+.spring-description p {
+
+    font-family: "Times New Roman", serif;
+
+    font-size: 18px;
+
+    line-height: 1.8;
+
+    color: #333;
+
+    font-weight: normal;
+
+}
+
+@media (max-width: 768px) {
+    .spring-description {
+
+        width: 90%;
+
+        margin: 35px auto;
+
+    }
+
+    .spring-description p {
+        font-size: 15px;
+    }
+}
+
+/*phan trang front*/
+.vogue-clean-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.sub-btn {
+    background-color: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 8px 14px;
+    transition: opacity 0.2s;
+}
+
+.sub-btn:hover {
+    opacity: 0.8;
+}
+
+.vogue-main-logo {
+    font-family: "Times New Roman", serif;
+    font-size: 46px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #111111;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #111111;
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-trigger {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    color: #111111;
+}
+
+/* MENU XỔ XUỐNG (MẶC ĐỊNH ẨN) */
+.clean-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 240px;
+    background-color: #ffffff;
+    border: 1px solid #111111;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.clean-dropdown.show {
+    display: block;
+}
+
+.clean-dropdown li a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: #111111;
+    font-size: 13px;
+}
+
+.clean-dropdown li a:hover {
+    background-color: #f5f5f5;
+}
+
+.dropdown-divider {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #888888;
+    padding: 12px 20px 6px;
+    border-top: 1px solid #eeeeee;
+    margin-top: 6px;
+}
+
+/* 2. KHUNG TRƯNG BÀY BÌA TẠP CHÍ */
+.magazine-gallery {
+    width: 85%;
+    margin: 60px auto 100px;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 30px;
+}
+
+.gallery-subtitle {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: #777777;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.gallery-title {
+    font-family: "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+}
+
+.gallery-desc {
+    font-size: 14px;
+    color: #555555;
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* LƯỚI 4 CỘT BÌA TẠP CHÍ */
+.cover-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.cover-item {
+    cursor: pointer;
+}
+
+.cover-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #f5f5f5;
+    border: 1px solid #eeeeee;
+}
+
+/* CHỮ VOGUE TỰ ĐỘNG ĐÈ TRÊN ĐẦU ẢNH */
+.vogue-masthead {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    color: #ffffff;
+    z-index: 2;
+    pointer-events: none;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.cover-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.cover-item:hover .cover-img-box img {
+    transform: scale(1.04);
+}
+
+.cover-season {
+    display: block;
+    margin-top: 14px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    color: #777777;
+}
+
+.cover-name {
+    font-family: "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: normal;
+    margin: 6px 0 0;
+    line-height: 1.3;
+    color: #111111;
+}
+
+/* 3. FOOTER TỐI GIẢN 1 DÒNG */
+.minimal-footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid #e5e5e5;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #752f2f;
+    margin-top: 80px;
+}
+
+/* RESPONSIVE CHO ĐIỆN THOẠI & TABLET */
+@media (max-width: 850px) {
+    .cover-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .gallery-title {
+        font-size: 28px;
+    }
+
+    .vogue-masthead {
+        font-size: 28px;
+    }
+
+    .vogue-clean-header {
+        padding: 14px 20px;
+    }
+
+    .vogue-main-logo {
+        font-size: 34px;
+    }
+}
+
+/*phan costumer*/
+* {
+    box-sizing: border-box;
+}
+
+.article-top {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 36px 24px 0;
+}
+
+.article-hero {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 48px;
+    align-items: start;
+    padding-bottom: 48px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.article-cover-box {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #efefef;
+    overflow: hidden;
+}
+
+.article-cover-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.article-kicker {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #777;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.article-headline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    color: #111;
+}
+
+.article-lead {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #444;
+    margin: 0 0 28px;
+}
+
+.article-credits {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.9;
+    color: #666;
+    text-transform: uppercase;
+}
+
+/* Chỗ trống để bạn tự thiết kế ảnh / nội dung ở dưới */
+.custom-design-area {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+}
+
+@media (max-width: 768px) {
+    .article-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+/*noi dung cua costumer*/
+.article-body-copy {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.article-body-copy p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #222222;
+    margin: 0 0 22px;
+}
+
+.article-body-copy p:last-child {
+    margin-bottom: 0;
+}
+
+/*phan hinh anh tap chi(gallery V)*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gallery-header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 18px 36px;
+    border-bottom: 1px solid #eeeeee;
+    background: #ffffff;
+}
+
+.back-article-link {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #111111;
+    text-decoration: none;
+    font-weight: 500;
+    justify-self: start;
+}
+
+.back-article-link:hover {
+    opacity: 0.6;
+}
+
+.gallery-logo {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    color: #111111;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.gallery-tag {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #666666;
+    justify-self: end;
+}
+
+.gallery-container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 36px 24px 70px;
+    text-align: center;
+}
+
+.gallery-main-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 400;
+    margin: 0 0 22px;
+    letter-spacing: 0.5px;
+}
+
+.gallery-subtitle {
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: #777777;
+    margin: 0 0 8px;
+}
+
+.gallery-issue-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin: 0 0 28px;
+}
+
+.magazine-spread {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 980px;
+    margin: 0 auto;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+    background: #f5f5f5;
+    position: relative;
+}
+
+.magazine-spread::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 24px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right,
+            rgba(0, 0, 0, 0) 0%,
+            rgba(0, 0, 0, 0.14) 50%,
+            rgba(0, 0, 0, 0) 100%);
+    pointer-events: none;
+}
+
+.spread-page {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #eaeaea;
+}
+
+.spread-page img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.spread-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 32px;
+}
+
+.nav-page-btn {
+    background: #ffffff;
+    border: 1px solid #111111;
+    color: #111111;
+    padding: 11px 22px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-page-btn:hover:not(:disabled) {
+    background: #111111;
+    color: #ffffff;
+}
+
+.nav-page-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-size: 12px;
+    color: #444444;
+    letter-spacing: 0.5px;
+    min-width: 80px;
+}
+
+@media (max-width: 768px) {
+    .gallery-header {
+        padding: 14px 16px;
+    }
+
+    .magazine-spread {
+        grid-template-columns: 1fr;
+    }
+
+    .magazine-spread::after {
+        display: none;
+    }
+}
+
+/*phan shopping*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #111;
+}
+
+/* 1. Thanh điều hướng kiểu Vogue */
+.top-bar {
+    height: 28px;
+    background: #000;
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #111;
+    padding-bottom: 4px;
+}
+
+.nav a.active {
+    border-bottom: 1.5px solid #111;
+    font-weight: 600;
+}
+
+/* 2. Header thương hiệu & thanh lọc */
+.brand {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    padding: 24px 0 12px;
+    cursor: pointer;
+}
+
+.sub-bar {
+    max-width: 920px;
+    margin: 0 auto 36px;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: #555;
+    border-top: 1px solid #f0f0f0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* 3. Lưới 2x2 (4 sản phẩm) */
+.grid-2x2 {
+    max-width: 920px;
+    margin: 0 auto 80px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 48px 40px;
+}
+
+.card {
+    text-align: center;
+    cursor: pointer;
+}
+
+.img-box {
+    aspect-ratio: 4 / 3;
+    background: #f7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.card:hover .img-box img {
+    transform: scale(1.03);
+}
+
+.card h3 {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+}
+
+.card p {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.price {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.detail-link {
+    font-size: 12px;
+    color: #111;
+}
+
+/* 4. Trang chi tiết sản phẩm */
+.pdp {
+    display: none;
+    max-width: 920px;
+    margin: 24px auto 80px;
+    padding: 0 20px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    font-size: 12px;
+    cursor: pointer;
+    margin-bottom: 24px;
+    color: #555;
+}
+
+.pdp-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.pdp-img {
+    aspect-ratio: 4 / 3;
+    background: #f7f7f7;
+    overflow: hidden;
+}
+
+.pdp-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pdp-title {
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #111;
+    margin-bottom: 14px;
+}
+
+.pdp-desc {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.pdp-price {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.pdp-meta {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 22px;
+}
+
+.btn-outline {
+    width: 100%;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #111;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    cursor: pointer;
+}
+
+.btn-outline:hover {
+    background: #111;
+    color: #fff;
+}
+
+@media (max-width: 680px) {
+
+    .grid-2x2,
+    .pdp-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*phan san pham1*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    color: #000;
+    background: #fff;
+}
+
+.back {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.box {
+    display: flex;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 40px auto;
+    align-items: center;
+}
+
+.box img {
+    width: 440px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.info {
+    flex: 1;
+}
+
+h1 {
+    font-size: 22px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.desc {
+    font-size: 13px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.ref {
+    color: #666;
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 14px;
+}
+
+.spec {
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #000;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .box {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .box img {
+        width: 100%;
+    }
+}
+
+/*phan san pham 2*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    color: #000;
+    background: #fff;
+}
+
+.back {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.box {
+    display: flex;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 40px auto;
+    align-items: center;
+}
+
+.box img {
+    width: 440px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.info {
+    flex: 1;
+}
+
+h1 {
+    font-size: 22px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.desc {
+    font-size: 13px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.ref {
+    color: #666;
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 14px;
+}
+
+.spec {
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #000;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .box {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .box img {
+        width: 100%;
+    }
+}
+
+/*phan san pham 3*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    color: #000;
+    background: #fff;
+}
+
+.back {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.box {
+    display: flex;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 40px auto;
+    align-items: center;
+}
+
+.box img {
+    width: 440px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.info {
+    flex: 1;
+}
+
+h1 {
+    font-size: 22px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.desc {
+    font-size: 13px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.ref {
+    color: #666;
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 14px;
+}
+
+.spec {
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #000;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .box {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .box img {
+        width: 100%;
+    }
+}
+
+/*pphan san pham 4*/
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    color: #000;
+    background: #fff;
+}
+
+.back {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.box {
+    display: flex;
+    gap: 60px;
+    max-width: 1000px;
+    margin: 40px auto;
+    align-items: center;
+}
+
+.box img {
+    width: 440px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.info {
+    flex: 1;
+}
+
+h1 {
+    font-size: 22px;
+    border-bottom: 3px solid #000;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+
+.desc {
+    font-size: 13px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    color: #222;
+}
+
+.ref {
+    color: #666;
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.price {
+    font-size: 18px;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 14px;
+}
+
+.spec {
+    margin: 20px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: #fff;
+    color: #000;
+    border: 1px solid #000;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #000;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .box {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .box img {
+        width: 100%;
+    }
+}
+/* Khối số lượng */
+.quantity-section {
+    margin: 25px 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.quantity-section .label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    color: #111;
+}
+
+.quantity-picker {
+    display: flex;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+}
+
+.quantity-picker button {
+    width: 38px;
+    height: 38px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #111;
+    transition: background 0.2s;
+}
+
+.quantity-picker button:hover {
+    background-color: #f5f5f5;
+}
+
+.quantity-picker input {
+    width: 45px;
+    height: 38px;
+    border: none;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #111;
+    -moz-appearance: textfield;
+}
+
+.quantity-picker input::-webkit-outer-spin-button,
+.quantity-picker input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Khối tổ hợp nút bấm */
+.action-buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Nút Thêm vào giỏ hàng - Đen tuyền sang trọng */
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background-color: #111111;
+    color: #ffffff;
+    border: 1px solid #111111;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #333333;
+}
+
+/* Khối nút phụ (Boutique + Lưu) */
+.secondary-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 14px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+    background-color: #f9f9f9;
+}
+
+/* Nút lưu sản phẩm (Yêu thích) */
+.btn-wishlist {
+    width: 100%;
+    padding: 14px;
+    background-color: #ffffff;
+    color: #111111;
+    border: 1px solid #cccccc;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-wishlist:hover {
+    border-color: #111111;
+    background-color: #fafafa;
+}
+
+.btn-wishlist .heart-icon {
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Trạng thái khi sản phẩm đã được lưu thành công */
+.btn-wishlist.saved {
+    background-color: #fdf2f4;
+    border-color: #e0b3b9;
+    color: #d1435a;
+}
